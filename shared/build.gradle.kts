@@ -18,24 +18,34 @@ kotlin {
             isStatic = true
         }
     }
-    
+
     android {
-       namespace = "com.jmabilon.mybudget.shared"
-       compileSdk = libs.versions.android.compileSdk.get().toInt()
-       minSdk = libs.versions.android.minSdk.get().toInt()
-    
-       compilerOptions {
-           jvmTarget = JvmTarget.JVM_11
-       }
-       androidResources {
-           enable = true
-       }
+        namespace = "com.jmabilon.mybudget.shared"
+        compileSdk {
+            version = release(libs.versions.android.compileSdk.get().toInt()) {
+                minorApiLevel = 1
+            }
+        }
+        minSdk = libs.versions.android.minSdk.get().toInt()
+
+        compilerOptions {
+            jvmTarget = JvmTarget.JVM_11
+        }
+        androidResources {
+            enable = true
+        }
     }
-    
+
     sourceSets {
         commonMain.dependencies {
             // Android
             implementation(libs.bundles.androidx.lifecycle.compose)
+
+            // Kotlin
+            implementation(libs.kotlin.collections.immutable)
+
+            // Navigation 3
+            implementation(libs.bundles.common.navigation)
 
             // Compose
             implementation(libs.bundles.common.compose)
